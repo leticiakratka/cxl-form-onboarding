@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Onboarding Caixa Livre — LCK</title>
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src="https://api.leticiakratka.com.br/chlmzfcpcchg.js?"+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','3t5wf=DgxeJCQuSzReLyAgKjAxXBFVUU1BRQIUWgQGFxkADxsMGgIXGwJIGQgFTQEC');</script>
+<!-- End Google Tag Manager -->
+
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -77,18 +82,23 @@
     padding: 0 32px;
   }
   .progress-bar-bg {
-    height: 2px;
+    height: 8px;
     background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 14px;
   }
   .progress-bar-fill {
-    height: 2px;
-    background: var(--gold);
+    height: 100%;
+    min-width: 8px;
+    background: linear-gradient(90deg, #4ADE80, #16A34A);
+    border-radius: 999px;
     transition: width 0.5s ease;
   }
   .progress-info {
     display: flex;
     justify-content: space-between;
-    padding: 10px 0 12px;
+    padding: 9px 0 12px;
     font-size: 11.5px;
     color: var(--text-soft);
     letter-spacing: 0.04em;
@@ -421,6 +431,10 @@
 </head>
 <body>
 
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://api.leticiakratka.com.br/ns.html?id=GTM-N9GCCZSW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
 <div class="header">
   <div class="header-tag">Caixa Livre · Diagnóstico</div>
   <div class="header-brand"><img src="logo-lck.png" alt="Letícia Kratka"></div>
@@ -691,14 +705,20 @@
 
   const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwU5MQxIxltMKpdPPn1d8gqpF_NZC86xlazUTuBk87uJbwqkakZIdSJGJxy6-nj3Zy4SQ/exec';
 
-  // Renda alta = ganha sessão com a Vanessa (call gratuita)
-  const RENDAS_ALTO = ['7k-12k', '12k-18k', '18k-50k', 'acima-50k'];
-
   // Destinos
-  const URL_AGENDAMENTO_CALL = 'https://calendar.app.google/gRKzU7t9hUxswPwb8';
+  const URL_AGENDAMENTO_PAULO   = 'https://calendar.app.google/rBLtrzhsg6pTGgw57';
+  const URL_AGENDAMENTO_VANESSA = 'https://calendar.app.google/gRKzU7t9hUxswPwb8';
+  const URL_AGENDAMENTO_LETICIA = 'https://calendar.app.google/HdEe5HMMkn7B3JDZ7';
   const URL_AULA1_NUTROR = 'COLAR_URL_DA_AULA_1_NO_NUTROR';
   const WHATSAPP_JEANE = '5561999245689';
   const MSG_WHATSAPP_JEANE = 'Oi Jeane! Preenchi o formulário do Caixa Livre e quero saber mais sobre o próximo passo.';
+
+  // Quem atende a sessão, conforme o destino do roteamento (entra na frase {atendente})
+  const ATENDENTE = {
+    vanessa: 'a Vanessa, planejadora financeira do nosso time, vai te apresentar',
+    paulo: 'o Paulo, planejador financeiro do nosso time, vai te apresentar',
+    leticia: 'eu mesma vou te apresentar'
+  };
 
   // Mapeamento de persona pela situação atual (interno, não aparece pro usuário)
   const PERSONA_POR_SITUACAO = {
@@ -724,7 +744,7 @@
   const PITCH = {
     milena: {
       call: {
-        lead: 'Você me contou que {situacao}. <strong>O problema não é disciplina, é falta de método.</strong> Na sessão, a Vanessa, planejadora financeira do nosso time, vai te apresentar um <strong>diagnóstico do seu momento financeiro</strong> e uma <strong>proposta de solução personalizada</strong> pra você sair desse sufoco e alcançar seu objetivo dos próximos 12 meses.',
+        lead: 'Você me contou que {situacao}. <strong>O problema não é disciplina, é falta de método.</strong> Na sessão, {atendente} vai te apresentar um <strong>diagnóstico do seu momento financeiro</strong> e uma <strong>proposta de solução personalizada</strong> pra você sair desse sufoco e alcançar seu objetivo dos próximos 12 meses.',
         giftTitle: 'Diagnóstico Financeiro · 1 hora',
         giftDesc: 'Você sai com <strong>diagnóstico do seu momento</strong> e uma <strong>proposta personalizada</strong> pra sair do aperto e respirar financeiramente.'
       },
@@ -740,7 +760,7 @@
     },
     ana_luiza: {
       call: {
-        lead: 'Você me contou que {situacao}. <strong>Você não precisa de mais dinheiro, precisa de clareza.</strong> Na sessão, a Vanessa, planejadora financeira do nosso time, vai te apresentar um <strong>diagnóstico do seu momento financeiro</strong> e uma <strong>proposta de solução personalizada</strong> pra fazer seu patrimônio crescer no ritmo da sua renda.',
+        lead: 'Você me contou que {situacao}. <strong>Você não precisa de mais dinheiro, precisa de clareza.</strong> Na sessão, {atendente} vai te apresentar um <strong>diagnóstico do seu momento financeiro</strong> e uma <strong>proposta de solução personalizada</strong> pra fazer seu patrimônio crescer no ritmo da sua renda.',
         giftTitle: 'Diagnóstico Financeiro · 1 hora',
         giftDesc: 'Você sai com <strong>diagnóstico do seu momento</strong> e uma <strong>proposta personalizada</strong> com a ordem, etapas e investimentos pro seu caso.'
       },
@@ -886,28 +906,24 @@
   }
 
   function getRedirectInfo(renda, interesse) {
-    // Não = respeita a decisão, sem CTA
-    if (interesse === 'nao') {
-      return { step: '9c' };
-    }
-    // Sim ou Talvez + renda alta = ganha sessão com a Vanessa
-    if (RENDAS_ALTO.includes(renda)) {
-      return { step: '9a' };
-    }
-    // Sim ou Talvez + renda baixa = Jeane no WhatsApp
+    if (interesse === 'nao') return { step: '9c' };
+    if (renda === 'acima-50k') return { step: '9a', destino: 'leticia' };
+    if (renda === '12k-18k' || renda === '18k-50k') return { step: '9a', destino: 'vanessa' };
+    if (renda === '7k-12k') return { step: '9a', destino: 'paulo' };
     return { step: '9b' };
   }
 
-  function personalizarResultado(step, situacao, interesse) {
+  function personalizarResultado(step, situacao, interesse, destino) {
     const persona = PERSONA_POR_SITUACAO[situacao] || 'milena';
     const reforco = SITUACAO_REFORCO[situacao] || '';
     const pitch = PITCH[persona];
+    const atendente = ATENDENTE[destino] || ATENDENTE.vanessa;
 
     // innerHTML é seguro aqui porque os textos vêm de constantes internas (PITCH + SITUACAO_REFORCO).
     // Nenhum input direto do usuário é injetado nessas frases.
     if (step === '9a') {
       document.getElementById('lead9a').innerHTML =
-        pitch.call.lead.replace('{situacao}', reforco);
+        pitch.call.lead.replace('{situacao}', reforco).replace('{atendente}', atendente);
       document.getElementById('giftTitle9a').innerHTML = pitch.call.giftTitle;
       document.getElementById('giftDesc9a').innerHTML = pitch.call.giftDesc;
     } else if (step === '9b') {
@@ -974,12 +990,16 @@
       const situacao = situacaoCodigo;
 
       // Personaliza pitch da tela final conforme persona detectada e interesse
-      personalizarResultado(info.step, situacao, interesse);
+      personalizarResultado(info.step, situacao, interesse, info.destino);
 
       // Configura CTAs do resultado (só os que existem)
       const btnCall = document.getElementById('btnAgendarCall');
       const btnWhats = document.getElementById('btnWhatsJeane');
-      if (btnCall) btnCall.href = URL_AGENDAMENTO_CALL;
+      if (btnCall) {
+        if (info.destino === 'leticia') btnCall.href = URL_AGENDAMENTO_LETICIA;
+        else if (info.destino === 'paulo') btnCall.href = URL_AGENDAMENTO_PAULO;
+        else btnCall.href = URL_AGENDAMENTO_VANESSA;
+      }
       if (btnWhats) btnWhats.href = 'https://wa.me/' + WHATSAPP_JEANE + '?text=' + encodeURIComponent(MSG_WHATSAPP_JEANE);
 
       goToStep(info.step);
