@@ -707,7 +707,7 @@
 
   // Destinos
   const URL_AGENDAMENTO_PAULO   = 'https://calendar.app.google/rBLtrzhsg6pTGgw57';
-  const URL_AGENDAMENTO_VANESSA = 'https://calendar.app.google/gRKzU7t9hUxswPwb8';
+  const URL_AGENDAMENTO_VANESSA = 'https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ0tkxSgMQWtLxh9bEGbchMiY4omY4U2bkj2WnZW3hpVwxtoTBMr4vkFYQANhfeRscM7p29shgz-';
   const URL_AGENDAMENTO_LETICIA = 'https://calendar.app.google/HdEe5HMMkn7B3JDZ7';
   const URL_AULA1_NUTROR = 'COLAR_URL_DA_AULA_1_NO_NUTROR';
   const WHATSAPP_JEANE = '5561999245689';
@@ -996,7 +996,7 @@
       const btnCall = document.getElementById('btnAgendarCall');
       const btnWhats = document.getElementById('btnWhatsJeane');
       if (btnCall) {
-        if (info.destino === 'leticia') btnCall.href = URL_AGENDAMENTO_LETICIA;
+        if (info.destino === 'leticia') btnCall.href = URL_AGENDAMENTO_VANESSA;
         else if (info.destino === 'paulo') btnCall.href = URL_AGENDAMENTO_PAULO;
         else btnCall.href = URL_AGENDAMENTO_VANESSA;
       }
