@@ -40,6 +40,12 @@ const WEBHOOK_URL = 'https://n8nwebhook.leticiakratka.shop/webhook/cxl-form-onbo
 // Se ficar `true` apontando pra URL inexistente, cada submissão trava ~30s no timeout.
 const WEBHOOK_ENABLED = false;
 
+// CRM de Leads (Supabase Edge Function). O lead entra direto no CRM além de ir
+// pra planilha (dual-write). O segredo NÃO fica aqui (repo público): é lido das
+// Script Properties (Configurações do projeto → Propriedades do script →
+// CRM_INGEST_SECRET). Sem o segredo setado, a chamada é pulada sem erro.
+const CRM_URL = 'https://ajpgrcsoshczqymrzonb.supabase.co/functions/v1/ingest-lead';
+
 function doGet(e) {
   try {
     const p = e.parameter;
@@ -134,6 +140,9 @@ function doGet(e) {
       dispararWebhook(dados);
     }
 
+    // Manda o lead pro CRM de Leads (ingestão) — independente do n8n.
+    dispararCRM(dados);
+
     return ContentService
       .createTextOutput(JSON.stringify({ status: 'ok' }))
       .setMimeType(ContentService.MimeType.JSON);
@@ -164,6 +173,58 @@ function dispararWebhook(dados) {
     }
   } catch (err) {
     Logger.log('❌ Erro ao chamar webhook: ' + err.toString());
+  }
+}
+
+// Manda o lead pro CRM de Leads (Edge Function `ingest-lead`). O CRM casa por
+// email/telefone (cria ou enriquece) e coloca no funil completo. Segredo lido das
+// Script Properties — se não estiver setado, pula sem erro.
+function dispararCRM(dados) {
+  try {
+    const secret = PropertiesService.getScriptProperties().getProperty('CRM_INGEST_SECRET');
+    if (!secret) {
+      Logger.log('CRM_INGEST_SECRET não configurado nas Script Properties — pulando CRM.');
+      return;
+    }
+
+    const payload = {
+      fonte_raw: 'form_cxl',
+      nome:      dados.nome,
+      email:     dados.email,
+      telefone:  dados.telefone,
+      produto:   'Caixa Livre',
+      fonte:     'Caixa Livre',
+      utms: {
+        utm_source:   dados.utm_source,
+        utm_medium:   dados.utm_medium,
+        utm_campaign: dados.utm_campaign,
+        utm_content:  dados.utm_content,
+        utm_term:     dados.utm_term,
+        fbclid:       dados.fbclid,
+        gclid:        dados.gclid
+      },
+      dados_formulario: {
+        profissao:    dados.profissao,
+        dor:          dados.dor,
+        situacao:     dados.situacao,
+        persona:      dados.persona,
+        renda:        dados.renda,
+        renda_codigo: dados.renda_codigo,
+        objetivo12m:  dados.objetivo12m,
+        interesse:    dados.interesse
+      }
+    };
+
+    const response = UrlFetchApp.fetch(CRM_URL, {
+      method: 'post',
+      contentType: 'application/json',
+      headers: { 'x-crm-secret': secret },
+      payload: JSON.stringify(payload),
+      muteHttpExceptions: true
+    });
+    Logger.log('CRM respondeu ' + response.getResponseCode() + ': ' + response.getContentText());
+  } catch (err) {
+    Logger.log('❌ Erro ao chamar o CRM: ' + err.toString());
   }
 }
 
