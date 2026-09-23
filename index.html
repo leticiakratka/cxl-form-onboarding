@@ -663,7 +663,7 @@
         <div class="result-badge">Você foi selecionada(o)</div>
         <div class="gift-emoji">🎁</div>
         <h2>Você ganhou uma sessão de Diagnóstico Financeiro</h2>
-        <p class="lead" id="lead9a">Com base nas suas respostas, faz todo sentido você falar com a Vanessa, planejadora financeira do nosso time. Sem custo.</p>
+        <p class="lead" id="lead9a">Com base nas suas respostas, faz todo sentido você falar com um dos planejadores financeiros da nossa equipe. Sem custo.</p>
 
         <div class="gift-card">
           <div class="gift-tag">Cortesia · LCK</div>
@@ -671,7 +671,7 @@
           <div class="gift-desc" id="giftDesc9a">Você sai dessa call com diagnóstico do seu momento, direcionamento do próximo passo e clareza sobre o que tá te travando.</div>
         </div>
 
-        <a href="#" class="btn-cta" id="btnAgendarCall">Agendar minha sessão</a>
+        <a href="#" class="btn-cta" id="btnAgendarCall">Agendar pelo WhatsApp com a Jeane</a>
       </div>
     </div>
 
@@ -712,12 +712,15 @@
   const URL_AULA1_NUTROR = 'COLAR_URL_DA_AULA_1_NO_NUTROR';
   const WHATSAPP_JEANE = '5561999245689';
   const MSG_WHATSAPP_JEANE = 'Oi Jeane! Preenchi o formulário do Caixa Livre e quero saber mais sobre o próximo passo.';
+  const MSG_WHATSAPP_SESSAO = 'Oi! Sou do Caixa Livre. Ganhei a sessão de Diagnóstico Financeiro e quero agendar.';
 
-  // Quem atende a sessão, conforme o destino do roteamento (entra na frase {atendente})
+  // Quem atende a sessão (entra na frase {atendente}, que já continua com "vai te apresentar").
+  // Genérico: a Jeane (SDR) é quem define o planejador ao agendar pelo WhatsApp.
+  const ATENDENTE_PADRAO = 'um dos planejadores financeiros da nossa equipe';
   const ATENDENTE = {
-    vanessa: 'a Vanessa, planejadora financeira do nosso time, vai te apresentar',
-    paulo: 'o Paulo, planejador financeiro do nosso time, vai te apresentar',
-    leticia: 'eu mesma vou te apresentar'
+    vanessa: ATENDENTE_PADRAO,
+    paulo: ATENDENTE_PADRAO,
+    leticia: ATENDENTE_PADRAO
   };
 
   // Mapeamento de persona pela situação atual (interno, não aparece pro usuário)
@@ -995,11 +998,9 @@
       // Configura CTAs do resultado (só os que existem)
       const btnCall = document.getElementById('btnAgendarCall');
       const btnWhats = document.getElementById('btnWhatsJeane');
-      if (btnCall) {
-        if (info.destino === 'leticia') btnCall.href = URL_AGENDAMENTO_VANESSA;
-        else if (info.destino === 'paulo') btnCall.href = URL_AGENDAMENTO_PAULO;
-        else btnCall.href = URL_AGENDAMENTO_VANESSA;
-      }
+      // Quem ganhou a sessão agenda pelo WhatsApp da Jeane (SDR), não mais direto
+      // na agenda do closer. As URLs de agenda acima ficam guardadas caso isso volte.
+      if (btnCall) btnCall.href = 'https://wa.me/' + WHATSAPP_JEANE + '?text=' + encodeURIComponent(MSG_WHATSAPP_SESSAO);
       if (btnWhats) btnWhats.href = 'https://wa.me/' + WHATSAPP_JEANE + '?text=' + encodeURIComponent(MSG_WHATSAPP_JEANE);
 
       goToStep(info.step);
